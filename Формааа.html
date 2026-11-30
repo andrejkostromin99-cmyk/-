@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>ФОРМАААА</title>
+    <style>
+        .textbox { border: 0px; width: 300px; height: 30px; }
+        body { background: lightgreen; text-align: center; }
+        p { }
+        #vivod { border: 0px; width: 300px; height: 30px; }
+        #vivod:active { background: gray; }
+    </style>
+</head>
+<body>
+    <p>Пользователь</p>
+    <input class="textbox" id="name" placeholder="ФИО">
+    <p>Дата</p>
+    <input class="textbox" id="dataa" type="date" placeholder="дд.мм.гггг">
+    <p>Товар</p>
+    <input class="textbox" id="tovar" placeholder="Введите название товара">
+    <p>Цена</p>
+    <input class="textbox" id="many" type="number" placeholder="Введите цену">
+    <p>Количество</p>
+    <input class="textbox" id="kol" type="number" placeholder="Введите количество">
+    <p></p>
+    <button id="vivod">Вывести данные</button>
+    <table>
+        <thead>
+            <tr>
+                <td>Покупатель</td><td>Дата</td><td>Товар</td><td>Цена</td><td>Количество</td>
+            </tr>
+        </thead>
+        <tbody id="tbody"></tbody>
+    </table>
+    <script>
+        document.getElementById('vivod').addEventListener('click', function () {
+            const name = document.getElementById('name').value.trim();
+            const dataa = document.getElementById('dataa').value;
+            const tovar = document.getElementById('tovar').value.trim();
+            const price = parseFloat(document.getElementById('many').value);
+            const kol = parseFloat(document.getElementById('kol').value);
+
+            if (!name || !dataa || !tovar || isNaN(price) || isNaN(kol)) {
+                alert('Заполните все поля, цена и количество — числа');
+                return;
+            }
+
+            const row = document.createElement('tr');
+            [name, dataa, tovar, price, kol].forEach(text => {
+                const td = document.createElement('td');
+                td.textContent = text;
+                row.appendChild(td);
+            });
+
+            document.getElementById('tbody').appendChild(row);
+        });
+    </script>
+</body>
+</html>
