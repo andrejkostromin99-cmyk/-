@@ -1,59 +1,120 @@
 <!DOCTYPE html>
-<html lang="ru">
+<html>
 <head>
     <meta charset="UTF-8">
-    <title>ФОРМАААА</title>
+    <title>Заказ - Билет 12</title>
     <style>
-        .textbox { border: 0px; width: 300px; height: 30px; }
-        body { background: lightgreen; text-align: center; }
-        p { }
-        #vivod { border: 0px; width: 300px; height: 30px; }
-        #vivod:active { background: gray; }
+        body { font-family: Arial; padding: 20px; }
+        .form-box { margin-bottom: 20px; display: flex; gap: 10px; flex-wrap: wrap; }
+        input { padding: 5px; }
+        table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+        th, td { border: 1px solid black; padding: 8px; text-align: left; }
+        #total { font-size: 20px; font-weight: bold; margin-top: 10px; }
+         nav { background: #2c3e50; padding: 15px; text-align: center; }
+    nav a { color: white; text-decoration: none; margin: 0 15px; font-size: 16px; }
+    nav a:hover { color: #3498db; }
     </style>
 </head>
 <body>
-    <p>Пользователь</p>
-    <input class="textbox" id="name" placeholder="ФИО">
-    <p>Дата</p>
-    <input class="textbox" id="dataa" type="date" placeholder="дд.мм.гггг">
-    <p>Товар</p>
-    <input class="textbox" id="tovar" placeholder="Введите название товара">
-    <p>Цена</p>
-    <input class="textbox" id="many" type="number" placeholder="Введите цену">
-    <p>Количество</p>
-    <input class="textbox" id="kol" type="number" placeholder="Введите количество">
-    <p></p>
-    <button id="vivod">Вывести данные</button>
-    <table>
+ <nav>
+        <a href="index.html"  target="_top">Мой сайт</a>
+        <a href ="table.html" target="_top">таблицы</a>
+        <a href="anketa.html"   target="_top">Анкета</a>
+        <a href="list.html"         target="_top">Список группы</a>
+        <a href="saitik.html"       target="_top">Рисунок</a>
+        <a href="Фото.html" target="_top">Задание 6.1</a>
+		<a href="Задание 6.2.html" target="_top">Задание 6.2</a>
+		<a href="09.11.html" targer="_top">09.11</a>
+		<a href="6 задание.html" targer="_top">6 задание</a>
+     <a href="Формааа.html" targer="_top">Форма</a>
+</nav>		
+    <h1>Оформление заказа</h1>
+
+    
+    <div class="form-box">
+        <input type="text" id="pokupatel" placeholder="Покупатель">
+        <input type="date" id="data">
+        <input type="text" id="tovar" placeholder="Товар">
+        <input type="number" id="cena" placeholder="Цена">
+        <input type="number" id="kolvo" placeholder="Количество">
+        <button onclick="addZakaz()">Добавить</button>
+    </div>
+
+    
+    <table id="myTable">
         <thead>
             <tr>
-                <td>Покупатель</td><td>Дата</td><td>Товар</td><td>Цена</td><td>Количество</td>
+                <th>Покупатель</th>
+                <th>Дата</th>
+                <th>Товар</th>
+                <th>Цена</th>
+                <th>Кол-во</th>
+                <th>Сумма</th>
             </tr>
         </thead>
-        <tbody id="tbody"></tbody>
+        <tbody id="tableBody">
+            
+        </tbody>
     </table>
-    <script>
-        document.getElementById('vivod').addEventListener('click', function () {
-            const name = document.getElementById('name').value.trim();
-            const dataa = document.getElementById('dataa').value;
-            const tovar = document.getElementById('tovar').value.trim();
-            const price = parseFloat(document.getElementById('many').value);
-            const kol = parseFloat(document.getElementById('kol').value);
 
-            if (!name || !dataa || !tovar || isNaN(price) || isNaN(kol)) {
-                alert('Заполните все поля, цена и количество — числа');
+    
+    <div id="total">Общая стоимость заказа: 0 руб.</div>
+
+    <script>
+        
+        let totalSum = 0;
+
+        function addZakaz() {
+            
+            let pokupatel = document.getElementById("pokupatel").value;
+            let data = document.getElementById("data").value;
+            let tovar = document.getElementById("tovar").value;
+            let cena = Number(document.getElementById("cena").value);
+            let kolvo = Number(document.getElementById("kolvo").value);
+
+            
+            if (pokupatel === "" || tovar === "" || cena === 0 || kolvo === 0) {
+                alert("Заполните все поля!");
                 return;
             }
 
-            const row = document.createElement('tr');
-            [name, dataa, tovar, price, kol].forEach(text => {
-                const td = document.createElement('td');
-                td.textContent = text;
-                row.appendChild(td);
-            });
+            
+            let summa = cena * kolvo;
+            let tableBody = document.getElementById("tableBody");           
+            let newRow = document.createElement("tr");            
+            let cell1 = document.createElement("td");
+            cell1.textContent = pokupatel;
+            let cell2 = document.createElement("td");
+            cell2.textContent = data;
+            let cell3 = document.createElement("td");
+            cell3.textContent = tovar;
+            let cell4 = document.createElement("td");
+            cell4.textContent = cena;
+            let cell5 = document.createElement("td");
+            cell5.textContent = kolvo;
+            let cell6 = document.createElement("td");
+            cell6.textContent = summa;
+			
+            newRow.appendChild(cell1);
+            newRow.appendChild(cell2);
+            newRow.appendChild(cell3);
+            newRow.appendChild(cell4);
+            newRow.appendChild(cell5);
+            newRow.appendChild(cell6);
 
-            document.getElementById('tbody').appendChild(row);
-        });
+           
+            tableBody.appendChild(newRow);
+
+           
+            totalSum = totalSum + summa;
+            document.getElementById("total").textContent = "Общая стоимость заказа: " + totalSum + " руб.";
+
+           
+            document.getElementById("pokupatel").value = "";
+            document.getElementById("tovar").value = "";
+            document.getElementById("cena").value = "";
+            document.getElementById("kolvo").value = "";
+        }
     </script>
 </body>
 </html>
